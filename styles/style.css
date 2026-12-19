@@ -169,7 +169,9 @@ footer {
 .footer-image {
     display: block;
     margin: 0 auto 20px;
-    width: 550px;
+    width: 100%;
+    max-width: 550px;   /* на компьютере — как раньше, максимум 550px */
+    height: auto;
 }
 
 
@@ -412,49 +414,156 @@ header h1 {
 
 
 @media (max-width: 768px) {
-    .post {
-        flex-direction: column;
-        /* картинка и текст встают в колонку */
-    }
 
-    .post img {
-        margin: 0 0 15px;
-        width: 100%;
-        height: auto;
-    }
-
-    .footer-columns {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .footer-logo {
-        width: 200px;
-    }
-
-    /* Шапка - в колонку */
+    /* ── Шапка: в колонку ── */
     .header-container {
         flex-direction: column;
         text-align: center;
-        padding: 15px 10px;
+        padding: 12px 10px;
+    }
+
+    .logo {
+        width: 180px;      /* было 350px — не влезало в телефон */
+        max-width: 70vw;
+        height: auto;
     }
 
     .main-nav {
-        margin-top: 15px;
+        margin-top: 12px;
         width: 100%;
     }
 
-    /* Пункты меню - переносятся на новую строку если не влезают */
-    .main-nav .nav-list {
+    .nav-list {
         justify-content: center;
-        flex-wrap: wrap;
-        gap: 10px;
+        flex-wrap: wrap;   /* пункты переносятся, если не влезают */
+        gap: 8px;
     }
 
     .nav-link {
-        padding: 6px 10px;
+        padding: 8px 12px;
         font-size: 14px;
     }
+
+    /* Выпадающее меню: на телефоне hover не работает,
+       поэтому разворачиваем его в обычный список */
+    .main-nav .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        min-width: 0;
+        text-align: center;
+        background-color: #f5f5f5;
+    }
+
+    .dropdown-menu a {
+        color: rgb(0, 0, 0);
+        padding: 7px 12px;
+    }
+
+    .dropdown-menu a:hover {
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+    }
+
+    /* ── Кнопка «Назад» ── */
+    .back-button-container {
+        max-width: 100%;
+        margin: 16px auto 20px;
+        padding: 0 16px;
+        text-align: center;
+    }
+
+    /* ── Статья ── */
+    .post-detail1 {
+        padding: 0 12px;
+    }
+
+    .detailed-post {
+        padding: 18px 14px;
+        border-radius: 10px;
+    }
+
+    .detailed-post h1 {
+        font-size: 1.6em;
+    }
+
+    .detailed-post h2 {
+        font-size: 1.3em;
+    }
+
+    .detailed-post h3 {
+        font-size: 1.1em;
+    }
+
+    /* ── Картинка города: строго в рамки ── */
+    .city-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        object-fit: contain;
+    }
+
+    /* ── Футер ── */
+    .footer-wrapper {
+        padding: 16px 12px;
+    }
+
+    .footer-logo {
+        max-width: 220px;
+        width: 80%;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* ═══════════ Узкие телефоны (до 480px) ═══════════ */
+
+@media (max-width: 480px) {
+
+    .logo {
+        width: 150px;
+    }
+
+    .nav-link {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+
+    .detailed-post h1 {
+        font-size: 1.4em;
+    }
+
+    .detailed-post h2 {
+        font-size: 1.2em;
+    }
+
+    .back-button {
+        display: block;
+        text-align: center;
+    }
+}
+
+/* ── Страховка для всей страницы ── */
+html, body {
+    overflow-x: hidden;   /* убирает горизонтальную прокрутку */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
 
